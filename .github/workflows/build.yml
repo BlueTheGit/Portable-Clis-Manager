@@ -27,7 +27,7 @@ jobs:
 
       - name: Build with PyInstaller
         run: |
-          pyinstaller --onefile --windowed --name portableCLIsManager update-path.py
+          pyinstaller --onefile --name portableCLIsManager update-path.py
 
       - name: Upload Windows .exe
         uses: actions/upload-artifact@v4
