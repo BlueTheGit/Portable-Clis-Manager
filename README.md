@@ -1,5 +1,5 @@
 # Portable-CLIs-Manager
-######Rolls off the tongue, doesn't it?
+###### Rolls off the tongue, doesn't it?
 
 ## What does this do?
 This tool helps you organise your CLIs, once you set it up. 
@@ -11,7 +11,8 @@ As such, your CLIs can be run from anywhere, without the hassle of adding them t
 # Installation
 - Create a `/bin/` folder where you will place all your CLIs (Recommended to be `C:/Users/(user)/bin`)
 - Either download the latest executable from [releases](https://github.com/BlueTheGit/Portable-Clis-Manager/releases/latest) (recommended), or download the source code.
-###If you downloaded the executable from [releases](https://github.com/BlueTheGit/Portable-Clis-Manager/releases/latest):
+
+### If you downloaded the executable from [releases](https://github.com/BlueTheGit/Portable-Clis-Manager/releases/latest):
 
 - Place `update-path.exe` in `/bin/`.
 - Place all your CLIs in the bin folder (See example folder layout below)
@@ -20,11 +21,10 @@ As such, your CLIs can be run from anywhere, without the hassle of adding them t
 
 ### If you downloaded the source code:
 - (Optional but recommended) Create a python conda environment with Python 3.14
-- Create `update-path.bat` and set it to be the following
-        ``
+- Create `update-path.bat` and set it to be the following:
+
         @echo off
         %~dp0(PATH TO PYTHON EXECUTABLE) "%~dp0update-path.py" %*
-        ``
 - Download update-path.py, and keep it beside `update-path.bat`
 - **Add both your `/bin/` folder, and `/bin/shortcuts/` folder to path.**
 -  Place all your CLIs in the `/bin/` folder (See example folder layout below)
@@ -47,3 +47,4 @@ bin
         cowsay.exe     // Symlink
         adb.exe        // Symlink
 ```
+
