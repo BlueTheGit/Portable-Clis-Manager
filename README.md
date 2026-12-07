@@ -2,7 +2,7 @@
 ###### Rolls off the tongue, doesn't it?
 
 ## What does this do? 
-This tool is a drang and drop solution to organise your CLIs.
+This tool is a drag and drop solution to organise your CLIs.
 
 It will scan for and find your CLI executables and create symlinks to a location, which is in PATH. Now your CLIs can be run from anywhere, without the hassle of adding them to path manually or cluttering PATH
 
