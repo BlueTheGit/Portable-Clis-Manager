@@ -15,7 +15,7 @@ It will scan for and find your CLI executables and create symlinks to a location
 - Place `update-path.exe` in `/bin/`.
 - Place all your CLIs in the bin folder (See example folder layout below)
 - **Add both your `/bin/`, and `/bin/shortcuts/` folder to path.**
-- Place all your CLIs in the `/bin/` folder [(See example folder layout below)](https://github.com/BlueTheGit/Portable-Clis-Manager/edit/main/README.md#example-folder-layout)
+- Place all your CLIs in the `/bin/` folder [(See example folder layout below)](https://github.com/BlueTheGit/Portable-Clis-Manager#example-folder-layout)
 
 ### If you downloaded the source code:
 - (Optional but recommended) Create a python conda environment with Python 3.14
@@ -25,7 +25,7 @@ It will scan for and find your CLI executables and create symlinks to a location
         "%~dp0(PATH TO PYTHON EXECUTABLE)" "%~dp0update-path.py" %*
 - Download update-path.py, and keep it beside `update-path.bat`
 - **Add both your `/bin/` folder, and `/bin/shortcuts/` folder to path.**
--  Place all your CLIs in the `/bin/` folder [(See example folder layout below)](https://github.com/BlueTheGit/Portable-Clis-Manager/edit/main/README.md#example-folder-layout)
+-  Place all your CLIs in the `/bin/` folder [(See example folder layout below)](https://github.com/BlueTheGit/Portable-Clis-Manager#example-folder-layout)
 
 # Usage
 - Place all your CLIs in your `/bin/` folder
