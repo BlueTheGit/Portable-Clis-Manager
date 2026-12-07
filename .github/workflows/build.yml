@@ -3,9 +3,10 @@ name: Build Windows Executable
 on:
   push:
     branches: [ main ]
-  pull_request:
-    branches: [ main ]
   workflow_dispatch:
+
+permissions:
+  contents: write # Required to create/update Releases
 
 jobs:
   build-windows:
@@ -26,12 +27,14 @@ jobs:
           pip install pyinstaller
           if (Test-Path requirements.txt) { pip install -r requirements.txt }
 
-      - name: Build with PyInstaller
+      - name: Continuous Rolling Build
         run: |
           pyinstaller --onefile --name portableCLIsManager update-path.py
 
-      - name: Upload Windows .exe
-        uses: actions/upload-artifact@v4
+      - name: Publish to GitHub Releases
+        uses: softprops/action-gh-release@v2
         with:
-          name: update-path
-          path: dist/*.exe
+          tag_name: latest
+          name: Latest Build
+          files: dist/portableCLIsManager.exe
+          make_latest: true
