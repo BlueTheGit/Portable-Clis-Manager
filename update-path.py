@@ -6,7 +6,7 @@ from sys import argv
 from typing import Literal
 
 
-def get_args():
+def get_args() -> dict:
 
     args = []
     for i in argv:
@@ -70,7 +70,7 @@ valid_filetypes = getenv("PATHEXT").split(";")  # type: ignore
 
 # Clean the shortcuts folder
 try:
-    rmtree("shortcuts")
+    rmtree("shortcuts", ignore_errors=True)
     mkdir("shortcuts")
 except Exception as e:
     log(str(e), "error")
