@@ -1,4 +1,5 @@
 *
+!requirements.txt
 !.gitignore
 !update-path.bat
 !update-path.py
