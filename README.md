@@ -18,12 +18,13 @@ It will scan for and find your CLI executables and create symlinks to a location
 - Place all your CLIs in the `/bin/` folder [(See example folder layout below)](https://github.com/BlueTheGit/Portable-Clis-Manager#example-folder-layout)
 
 ### If you downloaded the source code:
+- Clone the repo
 - (Optional but recommended) Create a python conda environment with Python 3.14
-- Create `update-path.bat` and set it to be the following:
+- Make sure `colorama` is installed with `py -m pip install -r requirements.txt`
+- Edit and set it to be the following, make sure to add in the path of your python executable:
 
         @echo off
         "%~dp0(PATH TO PYTHON EXECUTABLE)" "%~dp0update-path.py" %*
-- Download update-path.py, and keep it beside `update-path.bat`
 - **Add both your `/bin/` folder, and `/bin/shortcuts/` folder to path.**
 -  Place all your CLIs in the `/bin/` folder [(See example folder layout below)](https://github.com/BlueTheGit/Portable-Clis-Manager#example-folder-layout)
 
