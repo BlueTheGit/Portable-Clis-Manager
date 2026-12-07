@@ -1,5 +1,4 @@
-
-name: Build Windows Executable
+name: Automated Build Task
 
 on:
   push:
@@ -33,7 +32,7 @@ jobs:
           if (Test-Path requirements.txt) { pip install -r requirements.txt }
 
       - name: Build executable
-        run: pyinstaller --onefile --name update-path update-path.py
+        run: pyinstaller --clean --onefile --name update-path update-path.py
 
       - name: Publish rolling release
         uses: softprops/action-gh-release@v2
@@ -42,5 +41,6 @@ jobs:
           name: Latest Build
           body: Automatically updated Windows build from the latest main commit.
           files: dist/update-path.exe
+          overwrite_files: true
           make_latest: true
           prerelease: true
