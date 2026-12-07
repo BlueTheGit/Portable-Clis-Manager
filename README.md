@@ -24,7 +24,7 @@ As such, your CLIs can be run from anywhere, without the hassle of adding them t
 - Create `update-path.bat` and set it to be the following:
 
         @echo off
-        %~dp0(PATH TO PYTHON EXECUTABLE) "%~dp0update-path.py" %*
+        "%~dp0(PATH TO PYTHON EXECUTABLE)" "%~dp0update-path.py" %*
 - Download update-path.py, and keep it beside `update-path.bat`
 - **Add both your `/bin/` folder, and `/bin/shortcuts/` folder to path.**
 -  Place all your CLIs in the `/bin/` folder (See example folder layout below)
@@ -32,7 +32,7 @@ As such, your CLIs can be run from anywhere, without the hassle of adding them t
 # Usage
 - Place all your CLIs in your `/bin/` folder
 - Run update-path to create the symlinks
-# EXAMPLE FOLDER LAYOUT
+# Example Folder Layout
 ```
 bin
 │   update-path.exe    //Tool
