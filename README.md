@@ -1,12 +1,10 @@
 # Portable-CLIs-Manager
 ###### Rolls off the tongue, doesn't it?
 
-## What does this do?
-This tool helps you organise your CLIs, once you set it up. 
+## What does this do? 
+This tool is a drang and drop solution to organise your CLIs.
 
-It will find your CLI executables and create symlinks to a location, which is in PATH.
-
-As such, your CLIs can be run from anywhere, without the hassle of adding them to path manually, and without cluttering your path
+It will scan for and find your CLI executables and create symlinks to a location, which is in PATH. Now your CLIs can be run from anywhere, without the hassle of adding them to path manually or cluttering PATH
 
 # Installation
 - Create a `/bin/` folder where you will place all your CLIs (Recommended to be `C:/Users/(user)/bin`)
@@ -17,7 +15,7 @@ As such, your CLIs can be run from anywhere, without the hassle of adding them t
 - Place `update-path.exe` in `/bin/`.
 - Place all your CLIs in the bin folder (See example folder layout below)
 - **Add both your `/bin/`, and `/bin/shortcuts/` folder to path.**
-- Use it by typing `update-path` in the terminal, do `-?` for usage instructions
+- Place all your CLIs in the `/bin/` folder [(See example folder layout below)](https://github.com/BlueTheGit/Portable-Clis-Manager/edit/main/README.md#example-folder-layout)
 
 ### If you downloaded the source code:
 - (Optional but recommended) Create a python conda environment with Python 3.14
@@ -27,7 +25,7 @@ As such, your CLIs can be run from anywhere, without the hassle of adding them t
         "%~dp0(PATH TO PYTHON EXECUTABLE)" "%~dp0update-path.py" %*
 - Download update-path.py, and keep it beside `update-path.bat`
 - **Add both your `/bin/` folder, and `/bin/shortcuts/` folder to path.**
--  Place all your CLIs in the `/bin/` folder (See example folder layout below)
+-  Place all your CLIs in the `/bin/` folder [(See example folder layout below)](https://github.com/BlueTheGit/Portable-Clis-Manager/edit/main/README.md#example-folder-layout)
 
 # Usage
 - Place all your CLIs in your `/bin/` folder
