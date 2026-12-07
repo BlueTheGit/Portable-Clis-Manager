@@ -1,3 +1,4 @@
+
 name: Build Windows Executable
 
 on:
@@ -6,7 +7,11 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write # Required to create/update Releases
+  contents: write
+
+concurrency:
+  group: rolling-release
+  cancel-in-progress: true
 
 jobs:
   build-windows:
@@ -27,14 +32,15 @@ jobs:
           pip install pyinstaller
           if (Test-Path requirements.txt) { pip install -r requirements.txt }
 
-      - name: Continuous Rolling Build
-        run: |
-          pyinstaller --onefile --name portableCLIsManager update-path.py
+      - name: Build executable
+        run: pyinstaller --onefile --name update-path update-path.py
 
-      - name: Publish to GitHub Releases
+      - name: Publish rolling release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
           name: Latest Build
-          files: dist/portableCLIsManager.exe
+          body: Automatically updated Windows build from the latest main commit.
+          files: dist/update-path.exe
           make_latest: true
+          prerelease: true
