@@ -1,31 +1,60 @@
 from os import listdir, getenv, path, mkdir, symlink, chdir, unlink
 from shutil import rmtree
+from pathlib import Path
 from colorama import Fore
 from ctypes import windll
 from sys import argv
 from typing import Literal
+from json import load, dump, decoder
 
+# Set the working directory
+chdir(path.dirname(path.abspath(__file__)))
 
-CONFIG = {
+# Static config if the config file does not exist
+CONFIG_DEAFULT = {
     "verbose": False,
     "silent": False,
     "generate_batch": False,
     "no_batch_warn": False,
-    "ignore": [".conda","shortcuts",".vscode",".venv"]
+    "ignore_folders": [".conda", "shortcuts", ".vscode", ".venv"],
 }
 
-def get_args() -> dict:
+CONFIG = CONFIG_DEAFULT.copy()
 
+
+def init_config() -> None:
+
+    global CONFIG
+
+    config_file = Path("shortcuts/.config/config.json")
+    config_file.parent.mkdir(parents=True, exist_ok=True)
+
+    # If config file doesn't exist, create it
+    if not config_file.exists():
+        with config_file.open("w") as f:
+            dump(CONFIG_DEAFULT, f, indent=4)
+            CONFIG = CONFIG_DEAFULT.copy()
+    else:
+        # Else, load it
+        with config_file.open("r") as f:
+            try:
+                # Update to allow partial configs
+                CONFIG.update(load(f))
+            except decoder.JSONDecodeError as e:
+                CONFIG = CONFIG_DEAFULT.copy()
+                log(f"Malformed config, falling back to defult. {e}", "warn")
+
+    # Update CONFIG based on args
     args = []
     for i in argv[1:]:
+        # If an arg starts with -, interpret each character as an arg
         if i.startswith("-") and not i.startswith("--"):
             args.extend(i.lstrip("-"))
         else:
             args.append(i.lstrip("-").lstrip("/"))
 
-    config = CONFIG
-
     for i in args:
+    
         if i in ("v", "verbose"):
             CONFIG["verbose"] = True
         elif i in ("s", "silent"):
@@ -34,6 +63,10 @@ def get_args() -> dict:
             CONFIG["generate_batch"] = True
         elif i == "no-batch-warn":
             CONFIG["no_batch_warn"] = True
+        elif i in ("regen-config-file", "r"):
+            unlink("shortcuts/.config/config.json")
+            CONFIG = CONFIG_DEAFULT.copy()
+            return None
         elif i in ("h", "help", "?"):
             print(""" 
     -h --help /?             : Show usage instructions
@@ -41,16 +74,15 @@ def get_args() -> dict:
     -s --silent /s           : Completely omit logs
     -b --generate-batch /b   : Generate batch files instead of symlinks
     --no-batch-warn          : Disable the warning shown when using the -b option
+    --regen-config-file -r /r     : Resets the config file to defult
     """)
             quit()
         else:
             log(f'Unrecognised flag "{i}"', "warn")
 
-    return CONFIG
-
 
 def log(log: str, warn_type: Literal["info", "warn", "error", "bare"] = "bare") -> None:
-    
+
     if CONFIG["silent"]:
         return None
     if warn_type == "info" and not CONFIG["verbose"]:
@@ -69,16 +101,23 @@ def log(log: str, warn_type: Literal["info", "warn", "error", "bare"] = "bare") 
     print(f"{colour}[{warn_type.upper()}] {log}{Fore.RESET}")
 
 
-chdir(path.dirname(path.abspath(__file__)))
-CONFIG = get_args()
+def clean_shortcuts_directory() -> None:
+    try:
+        # Delete all files in shortcuts
+        for i in listdir("shortcuts"):
+            if path.isdir(f"shortcuts/{i}"):
+                continue
+            unlink(f"shortcuts/{i}")
+        Path("shortcuts").mkdir(exist_ok=True)
+
+    except Exception as e:
+        log(str(e), "error")
+
+
+clean_shortcuts_directory()
+init_config()
 valid_filetypes = getenv("PATHEXT").split(";")  # type: ignore
 
-# Clean the shortcuts folder
-try:
-    rmtree("shortcuts", ignore_errors=True)
-    mkdir("shortcuts")
-except Exception as e:
-    log(str(e), "error")
 
 # Check if it is possible to create symlinks (if -b is not used)
 if not CONFIG["generate_batch"]:
@@ -142,7 +181,7 @@ if CONFIG["generate_batch"]:
 try:
     file_count = 0
     for folder in listdir():
-        if path.isdir(folder) and not folder in CONFIG["ignore"]:
+        if path.isdir(folder) and not folder in CONFIG["ignore_folders"]:
             make_shortcut(folder)
 
     if CONFIG["generate_batch"]:
