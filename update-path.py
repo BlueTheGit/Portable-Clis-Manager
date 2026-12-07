@@ -127,9 +127,9 @@ def make_shortcut(folder: str) -> None:
 if config["generate_batch"]:
     if not config["silent"] and not config["no_batch_warn"]:
         agreed = input(
-            "Generating batch files is not recommended as some command syntax may behave unexpectedly, continue? (Y/N) "
+            "Generating batch files is not recommended as some command syntax may behave unexpectedly, continue? (y/N) "
         )
-        if agreed[0].lower() != "y":
+        if not agreed.lower().startswith("y"):
             quit()
 
 
@@ -151,3 +151,4 @@ try:
         log(f"Generated {file_count} shortcuts")
 except Exception as e:
     log(str(e), "error")
+
