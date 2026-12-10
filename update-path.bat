@@ -1,2 +1,2 @@
 @echo off
-%~dp0.venv\python.exe %~dp0update-path.py %*
+%~dp0.conda\python.exe %~dp0update-path.py %*
