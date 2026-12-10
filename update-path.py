@@ -3,12 +3,15 @@ from shutil import rmtree
 from pathlib import Path
 from colorama import Fore
 from ctypes import windll
-from sys import argv
 from typing import Literal
 from json import load, dump, decoder
+import sys
 
 # Set the working directory
-chdir(path.dirname(path.abspath(__file__)))
+if getattr(sys, "frozen", False):
+    chdir(Path(sys.executable).resolve().parent)
+else:
+    chdir(path.dirname(path.abspath(__file__)))
 
 # Static config if the config file does not exist
 CONFIG_DEAFULT = {
@@ -46,7 +49,7 @@ def init_config() -> None:
 
     # Update CONFIG based on args
     args = []
-    for i in argv[1:]:
+    for i in sys.argv[1:]:
         # If an arg starts with -, interpret each character as an arg
         if i.startswith("-") and not i.startswith("--"):
             args.extend(i.lstrip("-"))
@@ -76,7 +79,7 @@ def init_config() -> None:
     --no-batch-warn          : Disable the warning shown when using the -b option
     --regen-config-file -r /r     : Resets the config file to defult
     """)
-            quit()
+            sys.exit(0)
         else:
             log(f'Unrecognised flag "{i}"', "warn")
 
@@ -102,6 +105,10 @@ def log(log: str, warn_type: Literal["info", "warn", "error", "bare"] = "bare") 
 
 
 def clean_shortcuts_directory() -> None:
+    
+    if not path.exists("shortcuts"):
+        return None
+
     try:
         # Delete all files in shortcuts
         for i in listdir("shortcuts"):
@@ -130,7 +137,7 @@ if not CONFIG["generate_batch"]:
                 "Could not create test symlink, administrator may be required",
                 "error",
             )
-            quit()
+            sys.exit(1)
         raise
 
 
@@ -174,7 +181,7 @@ if CONFIG["generate_batch"]:
             "Generating batch files is not recommended as some command syntax may behave unexpectedly, continue? (y/N) "
         )
         if not agreed.lower().startswith("y"):
-            quit()
+            sys.exit(0)
 
 
 # Run make shortcut on every folder in the bin folder
@@ -182,6 +189,7 @@ try:
     file_count = 0
     for folder in listdir():
         if path.isdir(folder) and not folder in CONFIG["ignore_folders"]:
+            log(f"Scanning {folder}" , "info")
             make_shortcut(folder)
 
     if CONFIG["generate_batch"]:
